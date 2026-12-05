@@ -3,8 +3,6 @@ import json
 import re
 
 import pytest
-from glsim.engine import SimEngine
-from glsim.state import StateStore
 
 
 CREATOR = "0x" + "11" * 20
@@ -20,21 +18,16 @@ SOURCE = (
 
 
 @pytest.fixture
-def world():
-    engine = SimEngine(StateStore(chain_id=61999, seed="tidetrace-tests"))
-    engine.activate()
-    try:
-        engine.vm.warp("2025-01-16T00:00:00+00:00")
-        address, _ = engine.deploy("contracts/tide_trace.py", sender=CREATOR)
+def world(direct_deploy, direct_vm):
+    direct_vm.warp("2025-01-16T00:00:00+00:00")
+    contract = direct_deploy("contracts/tide_trace.py", sdk_version="v0.2.16")
+    from genlayer import Address
 
-        def call(method, args, sender=CREATOR):
-            import genlayer.gl as gl
-            gl.message_raw["datetime"] = engine.vm._datetime
-            return engine.call_method(address, method, args, sender=sender)
+    def call(method, args, sender=CREATOR):
+        direct_vm.sender = Address(sender)
+        return getattr(contract, method)(*args)
 
-        yield engine.vm, call
-    finally:
-        engine.deactivate()
+    return direct_vm, call
 
 
 def mock_observation(vm, *, station=STATION, observed_at=SAMPLE, quality="v", value="1.097", http=200):

@@ -52,8 +52,8 @@ genvm-lint check contracts/tide_trace.py --json
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -p gltest.direct.pytest_plugin tests -q
 ```
 
-Direct tests execute the real contract source in GLSim with NOAA response
-fixtures. `npm run studio:demo` deploys a fresh Studio test instance using
+Direct tests execute the real contract source with the pinned GenVM SDK archive
+and NOAA response fixtures. `npm run studio:demo` deploys a fresh Studio test instance using
 a disposable wallet. It journals submitted hashes in `artifacts/studio-run.json`.
 
 [NOAA CO-OPS Data API](https://api.tidesandcurrents.noaa.gov/api/prod/) ·
