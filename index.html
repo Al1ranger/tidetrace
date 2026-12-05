@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Commit to a NOAA tide threshold and verify the exact observed water level on GenLayer.">
+    <meta name="theme-color" content="#f4f4eb">
+    <link rel="icon" href="./logo.png" type="image/png">
+    <title>TideTrace — NOAA observation verification</title>
+  </head>
+  <body>
+    <header class="shell masthead">
+      <a href="./" class="brand"><img src="./logo.png" alt="" width="35" height="35">TideTrace</a>
+      <nav aria-label="Primary"><a href="#workspace">Workspace</a><a href="https://github.com/Al1ranger/tidetrace">Source ↗</a></nav>
+      <button class="outline" id="connect" type="button">Connect wallet</button>
+    </header>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="label"><span class="dot"></span> NOAA observations · GenLayer Studio</p>
+          <h1 id="title">A receipt for<br>the tide<span>.</span></h1>
+          <p class="intro">Set a water-level threshold for a specific six-minute sample. GenLayer validators check the verified NOAA observation and record whether it met your threshold.</p>
+          <a href="#workspace" class="primary action">Open workspace <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="sample">
+          <div class="sample-top">
+            <span class="label">Reference observation</span>
+            <span class="station">9414290</span>
+          </div>
+          <div class="water" aria-hidden="true">
+            <span class="ruler"></span>
+            <span class="waterline"></span>
+            <span class="threshold"></span>
+            <span class="threshold-caption">1.000 m example threshold</span>
+          </div>
+          <div class="sample-bottom">
+            <div><strong>1.097 <small>m</small></strong><p>San Francisco · 15 Jan 2025, 12:00 UTC</p></div>
+            <a id="sample-source" href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290" aria-label="Open NOAA source">↗</a>
+          </div>
+        </aside>
+      </section>
+      <section class="workspace" id="workspace" aria-labelledby="workspace-title">
+        <div class="section-head">
+          <div><p class="label">Checkpoint workspace</p><h2 id="workspace-title">Commit and verify</h2></div>
+          <button type="button" class="outline" id="load-example">Load example</button>
+        </div>
+        <div class="columns">
+          <form id="create" class="panel">
+            <h3>Create a checkpoint</h3>
+            <label for="station">NOAA station</label>
+            <select id="station" name="station">
+              <option value="9414290">San Francisco, CA · 9414290</option>
+              <option value="8518750">The Battery, NY · 8518750</option>
+              <option value="9447130">Seattle, WA · 9447130</option>
+            </select>
+            <label for="sample-time">Observation time (UTC)</label>
+            <input id="sample-time" name="time" type="datetime-local" required step="360" min="2000-01-01T00:00" aria-describedby="timing">
+            <small id="timing" class="field-note">Use a minute divisible by six. Verification waits for NOAA’s verified record.</small>
+            <label for="threshold">Threshold (m above MLLW)</label>
+            <input id="threshold" name="threshold" type="number" step="0.001" min="-10" max="20" value="1.000" inputmode="decimal" required>
+            <button type="submit" id="create-button" class="primary">Create on GenLayer</button>
+          </form>
+          <div class="panel">
+            <form id="lookup">
+              <h3>Inspect a checkpoint</h3>
+              <label for="checkpoint-id">Checkpoint ID</label>
+              <div class="lookup-row">
+                <input id="checkpoint-id" name="id" autocomplete="off" required pattern="[a-fA-F0-9]{32}" maxlength="32" placeholder="32-character ID">
+                <button type="submit" class="outline" id="lookup-button">Look up</button>
+              </div>
+            </form>
+            <article class="record" id="record" hidden aria-live="polite">
+              <div class="record-heading"><h3 id="verdict"></h3><button type="button" class="outline" id="copy">Copy link</button></div>
+              <dl id="details"></dl>
+              <div class="record-actions">
+                <a id="proof-source" target="_blank" rel="noopener noreferrer">NOAA observation ↗</a>
+                <button type="button" class="primary" id="verify">Verify on GenLayer</button>
+              </div>
+            </article>
+            <p class="field-note no-record" id="no-record">Open a checkpoint to read its finalized state, evidence digest, and source.</p>
+          </div>
+        </div>
+        <aside class="transaction" aria-label="Transaction status">
+          <div><span class="label">Activity</span><p id="status" role="status">Ready</p></div>
+          <div class="transaction-actions">
+            <a id="tx-link" target="_blank" rel="noopener noreferrer" hidden>Explorer receipt ↗</a>
+            <button id="resume" class="outline" type="button" hidden>Resume tracking</button>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <a href="https://api.tidesandcurrents.noaa.gov/api/prod/">NOAA CO-OPS Data API ↗</a>
+        <a id="contract-link" target="_blank" rel="noopener noreferrer" hidden>GenLayer contract ↗</a>
+        <a href="https://github.com/Al1ranger/tidetrace#review-the-project">Review guide ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="./src/app.ts"></script>
+  </body>
+</html>

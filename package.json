@@ -1,0 +1,16 @@
+{
+  "name": "tidetrace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "studio:verify": "node scripts/studio.mjs",
+    "studio:demo": "node scripts/studio.mjs --studio-demo"
+  },
+  "dependencies": { "genlayer-js": "2.0.0-rc.1", "viem": "2.58.6" },
+  "devDependencies": { "typescript": "5.9.3", "vite": "6.4.6" },
+  "engines": { "node": "24.x" },
+  "overrides": { "ws": "8.23.0" }
+}
